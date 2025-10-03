@@ -9,6 +9,7 @@ import {
   Linkedin,
   Mail,
   Navigation,
+  Menu,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -24,6 +25,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { skills, projects, contact } from '@/lib/data';
 import GithubSummarizer from '@/components/github-summarizer';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const skillIcons = {
   Backend: Server,
@@ -52,6 +54,32 @@ const Header = () => (
           Contacto
         </Link>
       </nav>
+      <div className="md:hidden">
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline" size="icon">
+              <Menu className="h-6 w-6" />
+              <span className="sr-only">Abrir menú</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right">
+            <nav className="grid gap-6 text-lg font-medium mt-8">
+              <Link href="#about" className="text-muted-foreground hover:text-foreground">
+                Sobre Mí
+              </Link>
+              <Link href="#skills" className="text-muted-foreground hover:text-foreground">
+                Habilidades
+              </Link>
+              <Link href="#projects" className="text-muted-foreground hover:text-foreground">
+                Proyectos
+              </Link>
+              <Link href="#contact" className="text-muted-foreground hover:text-foreground">
+                Contacto
+              </Link>
+            </nav>
+          </SheetContent>
+        </Sheet>
+      </div>
     </div>
   </header>
 );
